@@ -29,7 +29,6 @@ shoes.forEach((shoe) => {
 
 // --- MAIN EXPORT ---
 export default function ShoeGrid() {
-    const [zoomTarget, setZoomTarget] = useState(null);
     const [initialZoom] = useState(DEFAULT_CONFIG.zoomOut);
     const [currentZoom, setCurrentZoom] = useState(
         rigState.zoom
@@ -166,7 +165,7 @@ export default function ShoeGrid() {
         rigState.activeId = null;
     };
 
-    useEffect(() => {
+    const handleZoomTarget = (zoomTarget) => {
         if (zoomTarget === "OUT") {
             rigState.zoom = CONFIG.zoomOut;
             setCurrentZoom(CONFIG.zoomOut);
@@ -175,8 +174,7 @@ export default function ShoeGrid() {
             rigState.zoom = zoomTarget;
             setCurrentZoom(zoomTarget);
         }
-        setZoomTarget(null);
-    }, [zoomTarget]);
+    };
     // Determine active grid dimensions for the Rig
     // We use the dimensions of the LAST layer (the incoming one)
     const activeLayer = gridLayers[gridLayers.length - 1];
@@ -270,7 +268,7 @@ export default function ShoeGrid() {
             <UnifiedControlBar
                 currentCollection={activeCollectionIdx}
                 onSwitch={handleCollectionSwitch}
-                setZoomTrigger={setZoomTarget}
+                setZoomTrigger={handleZoomTarget}
                 isZoomedIn={isZoomedIn}
                 hasActiveSelection={hasActiveSelection}
                 nikeFilter={nikeFilter}

@@ -186,7 +186,7 @@ function QuoteText({ text }) {
         opacity: 0.4,
       }}
     >
-      "{text}"
+      &quot;{text}&quot;
     </span>
   );
 }

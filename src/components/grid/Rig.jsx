@@ -13,7 +13,7 @@ export function Rig({ gridW, gridH }) {
     const hasSetInitialZoom = useRef(false);
     useEffect(() => {
         if (!hasSetInitialZoom.current && rigState.zoom) {
-            camera.position.z = rigState.zoom;
+            camera.position.setZ(rigState.zoom);
             hasSetInitialZoom.current = true;
         }
     }, [camera]);
