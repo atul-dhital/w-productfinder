@@ -49,3 +49,5 @@ src/
 │   └── index.js           # Entry point
 └── styles/                # Global CSS
 ```
+
+**Last Updated:** 2026-12-18
